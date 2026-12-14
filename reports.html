@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>📊 Reports & Expenses</h1>
+<div class="cards">
+  <div class="stat teal"><span>Total Milk Production</span><strong>{{ "%.1f"|format(milk_total) }} लिटर</strong></div>
+  <div class="stat blue"><span>Total Income</span><strong>₹ {{ "%.2f"|format(income) }}</strong></div>
+  <div class="stat yellow"><span>Total Expenses</span><strong>₹ {{ "%.2f"|format(expenses) }}</strong></div>
+  <div class="stat green"><span>Profit / Loss</span><strong>₹ {{ "%.2f"|format(profit) }}</strong></div>
+</div>
+<div class="panel"><h2>Add New Expense</h2>
+<form method="post" class="form-grid">
+<label>Date<input type="date" name="date" required></label>
+<label>Expense Category<select name="category"><option>Fodder</option><option>Medicine</option><option>Labour</option><option>Electricity / Water</option><option>Other</option></select></label>
+<label>Amount (₹)<input type="number" name="amount" min="0.01" step="0.01" required></label>
+<button>Save Expense</button>
+</form></div>
+<div class="panel"><h2>Expense Records</h2>
+<table><tr><th>Date</th><th>Expense Category</th><th>Amount (₹)</th></tr>
+{% for e in expense_rows %}<tr><td>{{ e.date }}</td><td>{{ e.category }}</td><td>₹ {{ "%.2f"|format(e.amount) }}</td></tr>{% else %}<tr><td colspan="3">No expense records available.</td></tr>{% endfor %}</table></div>
+{% endblock %}

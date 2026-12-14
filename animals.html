@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🐄 Animal Management</h1>
+<div class="panel">
+<h2>Add New Animal</h2>
+<form method="post" class="form-grid">
+  <label>Animal ID<input name="tag" required placeholder="e.g. C006"></label>
+  <label>Animal Name<input name="name" required placeholder="e.g. Gauri"></label>
+  <label>Animal Type<select name="kind"><option>Cow</option><option>Buffalo</option></select></label>
+  <label>Milk Capacity (Litres)<input type="number" step="0.1" min="0" name="capacity" required></label>
+  <button>Save Animal</button>
+</form>
+</div>
+<div class="panel"><h2>Animal List</h2>
+<table><tr><th>No.</th><th>Animal ID</th><th>Name</th><th>Animal Type</th><th>Capacity (L)</th><th>Action</th></tr>
+{% for a in animals %}<tr><td>{{ loop.index }}</td><td>{{ a.tag }}</td><td>{{ a.name }}</td><td>{{ a.kind }}</td><td>{{ a.capacity }}</td>
+<td><form method="post" action="{{ url_for('delete_animal', animal_id=a.id) }}" onsubmit="return confirm('Do you want to delete this record?')"><button class="danger">Delete</button></form></td></tr>{% else %}<tr><td colspan="6">No animal records available.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

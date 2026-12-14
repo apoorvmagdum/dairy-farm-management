@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🛒 Sales Management</h1>
+<div class="panel"><h2>Record Milk Sale</h2>
+<form method="post" class="form-grid">
+<label>Date<input type="date" name="date" required></label>
+<label>Total Milk (Litres)<input type="number" name="litres" id="litres" step="0.1" min="0.1" required></label>
+<label>Price per Litre (₹)<input type="number" name="rate" id="rate" step="0.01" min="0" required></label>
+<div><label>Total Amount</label><div class="calculated" id="amount">₹ 0.00</div></div>
+<button>Save Sale</button>
+</form></div>
+<div class="panel"><h2>Sales History</h2>
+<table><tr><th>Date</th><th>Milk (Litres)</th><th>Rate (₹)</th><th>Total (₹)</th></tr>
+{% for s in sales %}<tr><td>{{ s.date }}</td><td>{{ s.litres }}</td><td>{{ s.rate }}</td><td>₹ {{ "%.2f"|format(s.amount) }}</td></tr>{% else %}<tr><td colspan="4">No sales records available.</td></tr>{% endfor %}</table></div>
+<script>
+const litres=document.getElementById('litres'), rate=document.getElementById('rate'), amount=document.getElementById('amount');
+function calculate(){amount.textContent='₹ '+((Number(litres.value)||0)*(Number(rate.value)||0)).toFixed(2)}
+litres.addEventListener('input',calculate); rate.addEventListener('input',calculate);
+</script>
+{% endblock %}

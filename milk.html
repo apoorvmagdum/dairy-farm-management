@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🥛 Milk Records</h1>
+<div class="panel"><h2>Record Daily Milk Production</h2>
+<form method="post" class="form-grid">
+<label>Date<input type="date" name="date" required></label>
+<label>Animal<select name="animal_id" required>{% for a in animals %}<option value="{{ a.id }}">{{ a.tag }} - {{ a.name }}</option>{% endfor %}</select></label>
+<label>Morning Milk (Litres)<input type="number" name="morning" step="0.1" min="0" required></label>
+<label>Evening Milk (Litres)<input type="number" name="evening" step="0.1" min="0" required></label>
+<button {% if not animals %}disabled{% endif %}>Save Record</button>
+</form></div>
+<div class="panel"><h2>Milk Production Records</h2>
+<table><tr><th>Date</th><th>Animal</th><th>Morning (L)</th><th>Evening (L)</th><th>Total (L)</th></tr>
+{% for r in records %}<tr><td>{{ r.date }}</td><td>{{ r.tag }} - {{ r.name }}</td><td>{{ r.morning }}</td><td>{{ r.evening }}</td><td><b>{{ r.total }}</b></td></tr>{% else %}<tr><td colspan="5">अजून Milk Records नाही.</td></tr>{% endfor %}</table>
+</div>
+{% endblock %}

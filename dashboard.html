@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1><p class="muted">Today’s Dairy Farm Overview</p>
+<div class="cards">
+  <div class="stat blue"><span>Total Animals</span><strong>{{ animals }}</strong></div>
+  <div class="stat teal"><span>Today’s Milk Production</span><strong>{{ "%.1f"|format(today) }} लिटर</strong></div>
+  <div class="stat yellow"><span>Today’s Sales</span><strong>₹ {{ "%.2f"|format(income) }}</strong></div>
+  <div class="stat green"><span>Today’s Profit</span><strong>₹ {{ "%.2f"|format(profit) }}</strong></div>
+</div>
+<div class="panel">
+  <h2>Getting Started</h2>
+  <p>First, add your animals in Animal Management. Then enter daily milk production and sales details.</p>
+  <div class="quick">
+    <a class="button" href="{{ url_for('animals_page') }}">Add Animal</a>
+    <a class="button" href="{{ url_for('milk_page') }}">Record Milk</a>
+    <a class="button" href="{{ url_for('sales_page') }}">Record Sale</a>
+  </div>
+</div>
+{% endblock %}

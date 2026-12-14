@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="login-card">
+  <div class="cow">🐄</div>
+  <h1>Dairy Farm Management System</h1>
+  <p>Welcome</p>
+  <form method="post">
+    <label>Username</label><input name="username" required placeholder="तुमचे Username" autocomplete="username">
+    <label>Password</label><input type="password" name="password" required placeholder="तुमचा Password" autocomplete="current-password">
+    <button>Login करा</button>
+  </form>
+  <small>डेमो Login: admin / admin123</small>
+</div>
+{% endblock %}
